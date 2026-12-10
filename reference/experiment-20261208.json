@@ -1,0 +1,16 @@
+{
+  "dataset_csv_sha256": "11c4024f45ece7419afc8f42aa92b80e8ae1faadf849871a53a38710cfa7749f",
+  "base_image_ids_and_content_sha256": "7eac861a25719870fb84a845bc3951e2118743b7f09cfcc88aa6d9b06a88f23f",
+  "python": "3.12.12",
+  "torch": "2.15.0",
+  "timm": "1.0.30",
+  "sklearn": "1.9.1",
+  "backbone": "vit_base_patch16_dinov3.lvd1689m",
+  "sizes": [
+    256,
+    512
+  ],
+  "description": "2026-12-08 base-form experiment; image digest concatenates each page_id and image bytes in dataset.csv order",
+  "pretrained_weights_sha256": null,
+  "weights_note": "Exact pretrained weight hash was not recorded at experiment time."
+}
