@@ -1,0 +1,59 @@
+[project]
+name = "pokegen"
+version = "0.1.0"
+description = "Estimate the debut generation of a Pokémon from its official artwork"
+readme = "README.md"
+authors = [
+    { name = "initiate", email = "76862995+init-ikuya@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "httpx>=0.28.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "open-clip-torch>=3.3.0",
+    "pandas>=3.1.0",
+    "pillow>=13.0.0",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.9.1",
+    "timm>=1.0.30",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+pokegen-scrape = "pokegen.scrape:main"
+pokegen-verify = "pokegen.verify:main"
+pokegen-features = "pokegen.features:main"
+pokegen-probe = "pokegen.probe:main"
+pokegen-train = "pokegen.train:main"
+pokegen-report = "pokegen.report:main"
+pokegen-dashboard = "pokegen.dashboard:main"
+pokegen-analysis = "pokegen.analysis:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Japanese prose inside the HTML template; wrapping it would split sentences mid-phrase.
+"src/pokegen/dashboard.py" = ["E501"]
+"src/pokegen/analysis.py" = ["E501"]
+
+[build-system]
+requires = ["uv_build>=0.9.25,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.uv]
+# Dependency cooldown: ignore versions published less than 7 days ago.
+exclude-newer = "7 days"

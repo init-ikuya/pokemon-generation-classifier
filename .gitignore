@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# This repository is meant to be PUBLIC. Pokémon artwork and anything derived
+# from it (thumbnails, features, figures that show artwork, scraped pages,
+# trained weights) belongs to © Pokémon / Nintendo / Creatures / GAME FREAK
+# and must never be committed. tests/test_public_safety.py enforces this.
+# ---------------------------------------------------------------------------
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv
+
+# Scraped data, features, results, logs (artwork and derivatives)
+data/
+runs/
+notes/private/
+
+# Feature / array dumps
+*.npz
+*.npy
+*.parquet
+*.pkl
+
+# Model weights (trained on copyrighted artwork)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Images and pages: almost always contain or embed artwork.
+# Artwork-free charts may be published from docs/public/ only (see README).
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.avif
+*.html
+!docs/public/**
+!tests/fixtures/*.html
+
+# Local tooling
+.claude/
+.DS_Store
+.env
+.env.*
